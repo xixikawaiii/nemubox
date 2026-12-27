@@ -124,14 +124,14 @@ jobs:
           cp "$apk" nemubox-unsigned.apk
           unzip -tq nemubox-unsigned.apk
           sha256sum nemubox-unsigned.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: success() || failure()
         with:
           name: android-test-reports
           path: app/build/test-results/testOssReleaseUnitTest/*.xml
           if-no-files-found: ignore
           retention-days: 3
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: success() || failure()
         with:
           name: r8-reports
@@ -139,7 +139,7 @@ jobs:
             app/build/outputs/mapping/ossRelease/
           if-no-files-found: ignore
           retention-days: 3
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nemubox-unsigned
           path: nemubox-unsigned.apk
