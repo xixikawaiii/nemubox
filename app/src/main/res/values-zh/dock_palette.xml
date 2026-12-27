@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dock_palette_title">胶囊配色</string>
+    <string name="dock_palette_summary">自定义浅色和深色主题的透镜及外层玻璃</string>
+    <string name="dock_palette_light">浅色</string>
+    <string name="dock_palette_dark">深色</string>
+    <string name="dock_palette_lens">透镜背景</string>
+    <string name="dock_palette_selected">选中图标和文字</string>
+    <string name="dock_palette_inactive">未选中图标和文字</string>
+    <string name="dock_palette_glass">外层玻璃底色</string>
+    <string name="dock_palette_default_glass">默认</string>
+    <string name="dock_palette_hex">HEX 色值</string>
+    <string name="dock_palette_red">红</string>
+    <string name="dock_palette_green">绿</string>
+    <string name="dock_palette_blue">蓝</string>
+    <string name="dock_palette_invalid_hex">请输入六位 HEX 色值，例如 #07647D</string>
+    <string name="dock_palette_contrast_low">预览对比度：选中 %1$.1f:1，未选中 %2$.1f:1。对比度偏低，可能不易辨认。</string>
+    <string name="dock_palette_contrast_ok">预览对比度：选中 %1$.1f:1，未选中 %2$.1f:1。</string>
+</resources>

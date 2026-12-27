@@ -13,6 +13,12 @@
             app:title="@string/glass_wallpaper" app:widgetLayout="@layout/preference_widget_chevron"
             app:summary="@string/glass_wallpaper_hint" />
         <Preference
+            app:key="dockPaletteSettings"
+            app:persistent="false"
+            app:title="@string/dock_palette_title"
+            app:summary="@string/dock_palette_summary"
+            app:icon="@drawable/ic_baseline_color_lens_24" />
+        <Preference
             app:key="nemuFontSettings"
             app:persistent="false"
             app:title="@string/nemu_font_settings"

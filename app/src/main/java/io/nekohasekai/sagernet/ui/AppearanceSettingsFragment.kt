@@ -53,6 +53,12 @@ class AppearanceSettingsFragment : PreferenceFragmentCompat() {
             (activity as? MainActivity)?.displayFragmentWithId(R.id.nav_wallpapers)
             true
         }
+        findPreference<Preference>("dockPaletteSettings")?.setOnPreferenceClickListener {
+            if (childFragmentManager.findFragmentByTag("dockPalette") == null) {
+                DockPaletteDialog().show(childFragmentManager, "dockPalette")
+            }
+            true
+        }
         findPreference<Preference>("nemuFontSettings")?.apply {
             val selection = NemuFonts.current(requireContext())
             summary = if (selection.all { it.resource == 0 }) getString(R.string.nemu_font_desc)

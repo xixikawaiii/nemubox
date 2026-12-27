@@ -3,7 +3,6 @@ package io.nekohasekai.sagernet.ui
 import android.content.res.ColorStateList
 import android.graphics.*
 import android.graphics.drawable.Drawable
-import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +10,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
@@ -60,6 +60,7 @@ internal class GlassPanel(
     private val owner: View, private val radius: Int,
     private val active: Boolean = false, private val backdrop: PageBackdrop? = null,
     private val thin: Boolean = false,
+    private var glassColor: Int? = null,
 ) : Drawable() {
     private val dark = Theme.isBlackTheme(owner.context) || Theme.usingNightMode(owner.context)
     private val boundsF = RectF()
@@ -87,12 +88,25 @@ internal class GlassPanel(
             dark -> intArrayOf(0xAD304449.toInt(), 0xC0132029.toInt())
             else -> intArrayOf(0xC3FFFFFF.toInt(), 0x96F1FCF6.toInt())
         }
+        val tinted = glassColor?.let { tint ->
+            intArrayOf(
+                ColorUtils.setAlphaComponent(ColorUtils.blendARGB(tint, Color.WHITE, if (dark) .08f else .16f), Color.alpha(colors[0])),
+                ColorUtils.setAlphaComponent(ColorUtils.blendARGB(tint, Color.BLACK, .06f), Color.alpha(colors[1])),
+            )
+        } ?: colors
         fill = LinearGradient(0f, 0f, rect.width() * .16f, rect.height().coerceAtLeast(1).toFloat(),
-            colors, null, Shader.TileMode.CLAMP)
+            tinted, null, Shader.TileMode.CLAMP)
         rim = LinearGradient(0f, 0f, rect.width() * .54f, rect.height().coerceAtLeast(1).toFloat(),
             intArrayOf(if (dark) 0x95FFFFFF.toInt() else Color.WHITE, 0x32FFFFFF,
                 if (dark) 0x54BBE7DF else 0x88FFFFFF.toInt()), null, Shader.TileMode.CLAMP)
     }
+    fun setGlassColor(color: Int?) {
+        if (glassColor == color) return
+        glassColor = color
+        onBoundsChange(bounds)
+        invalidateSelf()
+    }
+
     override fun draw(canvas: Canvas) {
         if (boundsF.isEmpty) return
         val base = backdrop
@@ -129,9 +143,42 @@ internal class GlassPanel(
 internal class GlassNavigation(private val host: MainActivity, private val b: LayoutMainBinding) {
     private val tabs = b.glassTabs
     private val dark = Theme.isBlackTheme(host) || Theme.usingNightMode(host)
+    private var palette = DockPaletteStore.current(host, dark)
     private var selected: GlassPage? = null
     private val tabScale = io.nekohasekai.sagernet.utils.UiScaleManager.dockFactor().coerceIn(.76f, 1.22f)
-    private data class TabItem(val surface: LinearLayout, val icon: ImageView, val label: TextView)
+    private class TabItem(
+        val surface: LinearLayout, val icon: ImageView, val label: TextView, val activeIcon: Drawable,
+        var activeInk: Int,
+    ) {
+        // Reuse the real single-line layout, including ellipsis, font spans and RTL alignment.
+        fun drawActive(canvas: Canvas) {
+            val save = canvas.save()
+            canvas.translate(surface.left.toFloat(), surface.top.toFloat())
+            val image = canvas.save()
+            canvas.translate(icon.left.toFloat(), icon.top.toFloat())
+            canvas.concat(icon.imageMatrix)
+            activeIcon.bounds = icon.drawable.bounds
+            activeIcon.draw(canvas)
+            canvas.restoreToCount(image)
+            val line = label.layout
+            if (line != null && line.lineCount > 0) {
+                canvas.clipRect(label.left, label.top, label.right, label.bottom)
+                canvas.translate(
+                    (label.left + label.compoundPaddingLeft - label.scrollX).toFloat(),
+                    (label.top + label.baseline - line.getLineBaseline(0) - label.scrollY).toFloat()
+                )
+                val paint = line.paint
+                val ink = paint.color
+                val bold = paint.isFakeBoldText
+                paint.color = activeInk
+                paint.isFakeBoldText = true
+                line.draw(canvas)
+                paint.isFakeBoldText = bold
+                paint.color = ink
+            }
+            canvas.restoreToCount(save)
+        }
+    }
 
     private val items = GlassPage.values().map { page ->
         val surface = LinearLayout(host).apply {
@@ -144,7 +191,6 @@ internal class GlassNavigation(private val host: MainActivity, private val b: La
             setOnClickListener {
                 if (!host.isCurrentFragment(page.destination)) host.displayFragmentWithId(page.destination)
             }
-            SmoothMotion.run { attachSmoothPress(.93f) }
         }
         val extent = (surface.dip(19) * tabScale).roundToInt()
         val icon = ImageView(host).apply {
@@ -155,6 +201,8 @@ internal class GlassNavigation(private val host: MainActivity, private val b: La
         val label = TextView(host).apply {
             gravity = Gravity.CENTER
             isSingleLine = true
+            // Keep the Layout in view coordinates even before TextView's first scroll pass.
+            setHorizontallyScrolling(false)
             ellipsize = android.text.TextUtils.TruncateAt.END
             textSize = 11f * tabScale
             includeFontPadding = false
@@ -173,11 +221,20 @@ internal class GlassNavigation(private val host: MainActivity, private val b: La
             marginStart = surface.dip(1)
             marginEnd = surface.dip(1)
         })
-        TabItem(surface, icon, label)
+        val activeIcon = requireNotNull(AppCompatResources.getDrawable(host, page.icon)).mutate()
+        activeIcon.setTint(palette.activeInk)
+        val tab = TabItem(surface, icon, label, activeIcon, palette.activeInk)
+        val ink = palette.inactiveInk
+        tab.label.setTextColor(ink)
+        tab.icon.imageTintList = ColorStateList.valueOf(ink)
+        tab
     }
 
     init {
-        tabs.background = GlassPanel(tabs, 26, backdrop = b.pageBackdrop)
+        tabs.background = GlassPanel(tabs, 26, backdrop = b.pageBackdrop, glassColor = palette.glassColor)
+        tabs.configure(palette.activeFill, dark) { canvas, index ->
+            items[index].drawActive(canvas)
+        }
         b.cornerLight.background = CornerLight(dark)
         b.pageBackdrop.onSampleChanged = {
             tabs.invalidate()
@@ -220,6 +277,18 @@ internal class GlassNavigation(private val host: MainActivity, private val b: La
         }
     }
 
+    fun refreshPalette() {
+        palette = DockPaletteStore.current(host, dark)
+        items.forEach { item ->
+            item.activeInk = palette.activeInk
+            item.activeIcon.setTint(palette.activeInk)
+            item.label.setTextColor(palette.inactiveInk)
+            item.icon.imageTintList = ColorStateList.valueOf(palette.inactiveInk)
+        }
+        tabs.setPaletteFill(palette.activeFill)
+        (tabs.background as? GlassPanel)?.setGlassColor(palette.glassColor)
+    }
+
     fun select(fragment: ToolbarFragment?, animate: Boolean) {
         val page = when (fragment) {
             is ConfigurationFragment, null -> GlassPage.NODES
@@ -239,28 +308,7 @@ internal class GlassNavigation(private val host: MainActivity, private val b: La
         setPanelHidden(false, false)
         ViewCompat.requestApplyInsets(b.root)
         b.pageBackdrop.show(page, host)
-        items.forEachIndexed { i, tab ->
-            val item = tab.surface
-            val active = page.ordinal == i
-            item.isSelected = active
-            tab.label.paint.isFakeBoldText = active
-            val ink = when {
-                active -> NodePresentation.ACTIVE_TAB_INK
-                dark -> 0xFFDCE7EC.toInt()
-                else -> 0xFF233D3A.toInt()
-            }
-            tab.label.setTextColor(ink)
-            tab.icon.imageTintList = ColorStateList.valueOf(ink)
-            item.background = if (active) GradientDrawable().apply {
-                cornerRadius = item.dip(24).toFloat()
-                setColor(NodePresentation.ACTIVE_TAB_FILL)
-            } else null
-            if (active && animate && SmoothMotion.isEnabled()) {
-                item.scaleX = .93f
-                item.scaleY = .93f
-                item.animate().scaleX(1f).scaleY(1f).setDuration(240).start()
-            }
-        }
+        tabs.select(page.ordinal, animate)
     }
 
     private fun updateLens(connected: Boolean) {

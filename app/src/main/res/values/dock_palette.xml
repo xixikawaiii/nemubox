@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dock_palette_title">Capsule colors</string>
+    <string name="dock_palette_summary">Customize the lens and outer glass for light and dark themes</string>
+    <string name="dock_palette_light">Light</string>
+    <string name="dock_palette_dark">Dark</string>
+    <string name="dock_palette_lens">Lens background</string>
+    <string name="dock_palette_selected">Selected icon &amp; text</string>
+    <string name="dock_palette_inactive">Unselected icon &amp; text</string>
+    <string name="dock_palette_glass">Outer glass</string>
+    <string name="dock_palette_default_glass">Default</string>
+    <string name="dock_palette_hex">HEX color</string>
+    <string name="dock_palette_red">Red</string>
+    <string name="dock_palette_green">Green</string>
+    <string name="dock_palette_blue">Blue</string>
+    <string name="dock_palette_invalid_hex">Enter six HEX digits, e.g. #07647D</string>
+    <string name="dock_palette_contrast_low">Preview contrast: selected %1$.1f:1, unselected %2$.1f:1. Low contrast may reduce readability.</string>
+    <string name="dock_palette_contrast_ok">Preview contrast: selected %1$.1f:1, unselected %2$.1f:1.</string>
+</resources>

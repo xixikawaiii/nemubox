@@ -79,6 +79,9 @@ class MainActivity : ThemedActivity(),
     internal val nodeStats by lazy { io.nekohasekai.sagernet.widget.NodeStats(this) }
     lateinit var binding: LayoutMainBinding
     private lateinit var dock: GlassNavigation
+    internal fun refreshDockColors() {
+        if (::dock.isInitialized) dock.refreshPalette()
+    }
     private var settingsReturn: androidx.fragment.app.Fragment.SavedState? = null
     private var currentMainFragment: ToolbarFragment? = null
     private var lastFabClickElapsedMs = 0L

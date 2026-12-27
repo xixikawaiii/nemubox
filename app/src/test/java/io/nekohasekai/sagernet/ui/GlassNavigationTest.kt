@@ -189,6 +189,81 @@ class GlassNavigationTest {
     }
 
     @Test
+    fun capsuleColorsParseAndKeepAllRolesIndependent() {
+        val light = NodePresentation.tabPalette(false)
+        val night = NodePresentation.tabPalette(true)
+        assertTrue(DockPaletteStore.parseHex(" #12aCDF ") == 0xFF12ACDF.toInt())
+        assertTrue(DockPaletteStore.parseHex("000000") == 0xFF000000.toInt())
+        assertTrue(DockPaletteStore.hex(0xFF12ACDF.toInt()) == "#12ACDF")
+        listOf("", "#123", "#1234567", "red", "#12GGFF", "-12345").forEach {
+            assertTrue(DockPaletteStore.parseHex(it) == null)
+        }
+        val edited = DockPaletteStore.withColor(light, 0, 0x00112233, false)
+        assertTrue(edited.activeFill == 0xFF112233.toInt())
+        assertTrue(edited.activeInk == light.activeInk && edited.inactiveInk == light.inactiveInk && edited.glassColor == null)
+        val glass = DockPaletteStore.withColor(edited, 3, 0xFF808080.toInt(), false)
+        assertTrue(glass.glassColor == 0xFF808080.toInt() && glass.activeFill == edited.activeFill)
+        assertTrue(DockPaletteStore.withColor(glass, 3, DockPaletteStore.defaultGlass(false), false).glassColor == null)
+        assertTrue(DockPaletteStore.color(night, 3, true) == DockPaletteStore.defaultGlass(true))
+        assertTrue(night == NodePresentation.tabPalette(true))
+    }
+
+    @Test
+    fun customCapsuleColorsAreWiredToAppearanceOnly() {
+        val settings = sourceFile("src/main/res/xml/settings_appearance.xml").readText()
+        val appearance = sourceFile(ui + "AppearanceSettingsFragment.kt").readText()
+        val editor = sourceFile(ui + "DockPaletteDialog.kt").readText()
+        val store = sourceFile(ui + "DockPaletteStore.kt").readText()
+        val nav = sourceFile(ui + "GlassNavigation.kt").readText()
+        assertTrue(settings.contains("dockPaletteSettings"))
+        assertTrue(appearance.contains("DockPaletteDialog().show"))
+        assertTrue(editor.contains("SeekBar(ctx)") && editor.contains("DockPaletteStore.parseHex"))
+        assertTrue(editor.contains("DockPaletteStore.save(ctx, picked[0], picked[1])"))
+        assertTrue(editor.contains("picked[0] = NodePresentation.tabPalette(false)"))
+        assertTrue(editor.contains("picked[1] = NodePresentation.tabPalette(true)"))
+        assertTrue(store.contains("nemubox_dock_colors") && store.contains("dark_") && store.contains("light_"))
+        assertTrue(nav.contains("DockPaletteStore.current(host, dark)"))
+        assertTrue(nav.contains("tabs.setPaletteFill(palette.activeFill)"))
+        assertTrue(nav.contains("setGlassColor(palette.glassColor)"))
+        assertTrue(nav.contains("glassColor = palette.glassColor"))
+        assertTrue(nav.contains("b.fab.lens = GlassPanel(b.fab, 28, active = connected, thin = true)"))
+    }
+
+    @Test
+    fun glassLensPaletteInvertsAndRetainsContrastWhileMoving() {
+        val light = NodePresentation.tabPalette(false)
+        val dark = NodePresentation.tabPalette(true)
+        assertTrue(light == NodePresentation.TabPalette(0xFF53616B.toInt(), 0xFF07647D.toInt(), 0xFFF5FFFF.toInt()))
+        assertTrue(dark == NodePresentation.TabPalette(0xFFBBC9D2.toInt(), 0xFF8CE8DF.toInt(), 0xFF073B46.toInt()))
+
+        fun luminance(rgb: Int): Double {
+            fun component(shift: Int): Double {
+                val channel = ((rgb ushr shift) and 255) / 255.0
+                return if (channel <= 0.04045) channel / 12.92
+                else Math.pow((channel + 0.055) / 1.055, 2.4)
+            }
+            return 0.2126 * component(16) + 0.7152 * component(8) + 0.0722 * component(0)
+        }
+        fun contrast(a: Int, b: Int): Double {
+            val x = luminance(a)
+            val y = luminance(b)
+            return (maxOf(x, y) + 0.05) / (minOf(x, y) + 0.05)
+        }
+        fun composite(fg: Int, bg: Int, alpha: Int): Int {
+            fun channel(shift: Int) =
+                ((((fg ushr shift) and 255) * alpha + ((bg ushr shift) and 255) * (255 - alpha) + 127) / 255)
+            return (0xFF shl 24) or (channel(16) shl 16) or (channel(8) shl 8) or channel(0)
+        }
+        for (palette in listOf(light, dark)) {
+            assertTrue(contrast(palette.activeInk, palette.activeFill) >= 4.5)
+            assertTrue(contrast(palette.activeInk, palette.inactiveInk) >= 4.5)
+        }
+        // GlassTabs uses alpha 221 in light and 241 in dark when fully expanded.
+        assertTrue(contrast(light.activeInk, composite(light.activeFill, 0xFFFFFFFF.toInt(), 221)) >= 4.5)
+        assertTrue(contrast(dark.activeInk, composite(dark.activeFill, 0xFF000000.toInt(), 241)) >= 4.5)
+    }
+
+    @Test
     fun cyanDockIsEdgeToEdgeAndSingleGroupFills() {
         assertTrue(ConfigurationFragment.computeFixedTabWeights(listOf(24), 20, 350) == listOf(1f))
         assertTrue(ConfigurationFragment.computeFixedTabWeights(listOf(24, 80), 20, 350) == listOf(1f, 1f))
@@ -199,11 +274,12 @@ class GlassNavigationTest {
         val main = sourceFile(ui + "MainActivity.kt").readText()
         assertTrue(main.contains("window.navigationBarColor = Color.TRANSPARENT"))
         val dock = sourceFile(ui + "GlassNavigation.kt").readText()
-        assertTrue(dock.contains("NodePresentation.ACTIVE_TAB_FILL"))
+        assertTrue(dock.contains("tabs.configure(palette.activeFill, dark)"))
         assertTrue(dock.contains("tab.label.setTextColor(ink)"))
         assertTrue(dock.contains("tab.icon.imageTintList = ColorStateList.valueOf(ink)"))
-        assertTrue(NodePresentation.ACTIVE_TAB_INK == 0xFF005F56.toInt())
-        assertTrue(NodePresentation.ACTIVE_TAB_FILL == 0xFFB7EBDF.toInt())
+        assertTrue(dock.contains("activeIcon.setTint(palette.activeInk)"))
+        assertTrue(dock.contains("paint.color = activeInk"))
+        assertTrue(dock.contains("TabItem(surface, icon, label, activeIcon, palette.activeInk)"))
         assertTrue(NodePresentation.DOCK_HEIGHT_DP == 52)
         assertTrue(NodePresentation.DOCK_BOTTOM_GAP_DP == 2)
         assertTrue(dock.contains("bottomMargin = bars.bottom + view.dip(NodePresentation.DOCK_BOTTOM_GAP_DP)"))

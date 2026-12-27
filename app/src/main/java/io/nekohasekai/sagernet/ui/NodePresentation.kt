@@ -21,9 +21,14 @@ internal object NodePresentation {
     const val DOCK_HEIGHT_DP = 52
     const val DOCK_BOTTOM_GAP_DP = 2
     const val NODE_SCROLL_CLEARANCE_DP = 154
-    // A slightly deeper mid-teal gives the small label readable contrast on the pale mint.
-    val ACTIVE_TAB_FILL = 0xFFB7EBDF.toInt()
-    val ACTIVE_TAB_INK = 0xFF005F56.toInt()
+    // A single palette supplies both icon and text ink, with a luminance inversion on selection.
+    data class TabPalette(val inactiveInk: Int, val activeFill: Int, val activeInk: Int, val glassColor: Int? = null)
+
+    fun tabPalette(dark: Boolean): TabPalette = if (dark) {
+        TabPalette(0xFFBBC9D2.toInt(), 0xFF8CE8DF.toInt(), 0xFF073B46.toInt())
+    } else {
+        TabPalette(0xFF53616B.toInt(), 0xFF07647D.toInt(), 0xFFF5FFFF.toInt())
+    }
 
 
     fun simple(mode: Int) = mode != 0
