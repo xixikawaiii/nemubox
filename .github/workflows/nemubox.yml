@@ -1,0 +1,147 @@
+name: nemubox Android ARM64
+on:
+  push:
+    branches: [nemubox-r8-ui-test]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nemubox-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      BUILD_PLUGIN: none
+      NEMUBOX_TEST: '1'
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.25.6'
+          cache: false
+      - name: Check pinned dependencies
+        run: |
+          source buildScript/lib/core/get_source_env.sh
+          test "$COMMIT_SING_BOX" = aed32ee3066cdbc7d471e3e0415c5134088962df
+          test "$COMMIT_LIBNEKO" = 1c47a3af71990a7b2192e03292b4d246c308ef0b
+          test "$(go env GOVERSION)" = go1.25.6
+          test "$(git hash-object app/src/main/java/moe/matsuri/nb4a/net/LocalResolverImpl.kt)" = 9b125aeeaba8ba416d8ebd7c0e9f017fbef7d532
+          grep -Fx 'SINGBOX_VERSION=1.12.19-neko-1' nb4a.properties
+          grep -F 'github.com/sagernet/quic-go v0.52.0-sing-box-mod.3' libcore/go.mod
+      - uses: actions/cache/restore@v4
+        id: native
+        with:
+          path: app/libs/libcore.aar
+          key: nemu-neko-110-go1256-${{ hashFiles('libcore/**', 'buildScript/lib/core/**', 'buildScript/init/**', 'nb4a.properties') }}
+      - name: Build Go library and verify libneko RTT locally
+        if: steps.native.outputs.cache-hit != 'true'
+        run: |
+          sed -i 's/ bind -v / bind -target=android\/arm64 -v /' libcore/build.sh
+          ./run lib core
+          source buildScript/lib/core/get_source_env.sh
+          test "$(git -C ../sing-box rev-parse HEAD)" = "$COMMIT_SING_BOX"
+          test "$(git -C ../libneko rev-parse HEAD)" = "$COMMIT_LIBNEKO"
+          cd libcore
+          test "$(go list -m -f '{{.Version}}' github.com/sagernet/quic-go)" = v0.52.0-sing-box-mod.3
+          go test -tags='with_conntrack,with_gvisor,with_quic,with_wireguard,with_utls,with_clash_api' .
+      - name: Verify native binary
+        run: |
+          unzip -p app/libs/libcore.aar jni/arm64-v8a/libgojni.so > "$RUNNER_TEMP/core.so"
+          go version -m "$RUNNER_TEMP/core.so" | tee "$RUNNER_TEMP/gobuild"
+          grep -F 'go1.25.6' "$RUNNER_TEMP/gobuild"
+          readelf -h "$RUNNER_TEMP/core.so" | grep AArch64
+      - uses: actions/cache/save@v4
+        if: steps.native.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        with:
+          path: app/libs/libcore.aar
+          key: ${{ steps.native.outputs.cache-primary-key }}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Prepare assets
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          # Match the official 1.4.2 release assets exactly; historical standalone Geo releases can expire.
+          assets=app/src/main/assets/sing-box
+          mkdir -p "$assets"
+          reference="$RUNNER_TEMP/NekoBox-1.4.2-arm64-v8a.apk"
+          curl -fsSL --retry 4 --retry-all-errors --connect-timeout 20 "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/download/1.4.2/NekoBox-1.4.2-arm64-v8a.apk" -o "$reference"
+          echo "d01e76feeb05e4701f3ae382cb71c0a3ebb77039005e5893f8817e1051f8ac28  $reference" | sha256sum -c -
+          for item in geoip geosite; do
+            unzip -p "$reference" "assets/sing-box/$item.db.xz" > "$assets/$item.db.xz"
+            unzip -p "$reference" "assets/sing-box/$item.version.txt" > "$assets/$item.version.txt"
+            xz -t "$assets/$item.db.xz"
+          done
+          echo "3c85b210d52432591e0f7f57702dde517d1dcbf0a22a584521ef62703dff4c52  $assets/geoip.db.xz" | sha256sum -c -
+          echo "917f9b7c6ca0711569158846567b46872027fe8d9629753083aeaedc66952e00  $assets/geosite.db.xz" | sha256sum -c -
+      - name: Build APK and run Android unit tests
+        env:
+          nkmr_minify: '1'
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ./gradlew --no-daemon --max-workers=2 app:assembleOssRelease app:testOssReleaseUnitTest \
+            --tests "*.ConfigBuilderLoadBalanceTest" --tests "*.FavoriteNodesTest" \
+            --tests "*.WireGuardFmtTest" --tests "*.ChainDisplayHelperTest" --tests "*.HysteriaFmtTest.ordinaryHysteriaRoundtrip" --tests "*.HysteriaFmtTest.retiredPinIsRejectedRatherThanSilentlyDropped" --tests "*.VlessRealityCompatTest.roundtripRetainsOrdinaryRealityProfile" --tests "*.GlassNavigationTest" --tests "*.AboutScrollContractTest" --tests "*.BackupCompatibilityTest" --tests "*.NekoParityContractTest" --tests "*.TestSettingsContractTest" --tests "*.ThemeNightModePolicyTest" --tests "*.GroupFrontProxyPersistenceTest" --tests "*.AnyTLSFmtTest" --tests "*.LegacyProfileMigrationTest"
+          test -s app/build/outputs/mapping/ossRelease/mapping.txt
+          test -f app/build/outputs/mapping/ossRelease/usage.txt
+          apk=$(find app/build/outputs/apk -name '*arm64-v8a*.apk' | head -1)
+          test -s "$apk"
+          id=io.github.xixikawaiii.nemubox
+          if [ "$NEMUBOX_TEST" = 1 ]; then id="$id.test"; fi
+          "$ANDROID_HOME/build-tools/35.0.1/aapt" dump badging "$apk" > "$RUNNER_TEMP/package.txt"
+          grep -F "package: name='$id' versionCode='3250' versionName='1.1.7'" "$RUNNER_TEMP/package.txt"
+          grep -F "application-label:'nemubox'" "$RUNNER_TEMP/package.txt"
+          "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump resources "$apk" > "$RUNNER_TEMP/resources.txt"
+          grep -F "nemu_favorites" "$RUNNER_TEMP/resources.txt"
+          grep -F "nemubox_icon" "$RUNNER_TEMP/resources.txt"
+          grep -F "nemu_font_settings" "$RUNNER_TEMP/resources.txt"
+          grep -F "glass_tabs" "$RUNNER_TEMP/resources.txt"
+          grep -F "glass_wallpaper" "$RUNNER_TEMP/resources.txt"
+          # Font paths may be renamed by AAPT2; verify every original font by its content.
+          python3 - "$apk" <<'PY'
+          import hashlib, sys, zipfile
+          from pathlib import Path
+          source = Path("app/src/main/res/font")
+          expected = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in source.glob("*.ttf")}
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              actual = {hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.endswith(".ttf")}
+          missing = [name for name, digest in expected.items() if digest not in actual]
+          assert expected and not missing, f"Missing or changed fonts: {missing}"
+          print(f"Verified {len(expected)} unchanged font files")
+          PY
+          # Asset merging can rewrite gzipped filenames. Check the bytes the app actually opens.
+          for f in cities.dat countries.dat land.dat earth.frag night.jpg CREDITS.txt; do
+            unzip -p "$apk" "assets/globe/$f" | cmp - "app/src/main/assets/globe/$f"
+          done
+          cp "$apk" nemubox-unsigned.apk
+          unzip -tq nemubox-unsigned.apk
+          sha256sum nemubox-unsigned.apk
+      - uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: android-test-reports
+          path: app/build/test-results/testOssReleaseUnitTest/*.xml
+          if-no-files-found: ignore
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: r8-reports
+          path: |
+            app/build/outputs/mapping/ossRelease/
+          if-no-files-found: ignore
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nemubox-unsigned
+          path: nemubox-unsigned.apk
+          retention-days: 7
+          if-no-files-found: error

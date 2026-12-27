@@ -1,0 +1,18 @@
+<resources>
+    <string name="glass_nodes">Nodes</string>
+    <string name="glass_globe">Earth</string>
+    <string name="glass_globe_title">Earth</string>
+    <string name="glass_route">Routing and apps</string>
+    <string name="glass_monitor">Monitoring and tools</string>
+    <string name="glass_wallpaper">Page wallpapers</string>
+    <string name="glass_wallpaper_hint">Set a separate background for each tab</string>
+    <string name="glass_choose">Select image</string>
+    <string name="glass_loading">Saving…</string>
+    <string name="glass_saved">Wallpaper saved</string>
+    <string name="glass_reset">Restore default</string>
+    <string name="glass_hint">The original stays on this device. The preview fits your screen.</string>
+    <string name="glass_error">Check the image format and available storage.</string>
+    <string name="glass_about">Hold for app information</string>
+    <string name="glass_offline">Disconnected</string>
+    <string name="glass_online">Connected</string>
+</resources>

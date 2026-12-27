@@ -1,0 +1,18 @@
+<resources>
+    <string name="glass_nodes">節點</string>
+    <string name="glass_globe">地球</string>
+    <string name="glass_globe_title">地球</string>
+    <string name="glass_route">路由與應用</string>
+    <string name="glass_monitor">監控與工具</string>
+    <string name="glass_wallpaper">分頁桌布</string>
+    <string name="glass_wallpaper_hint">為四個分頁分別設定背景</string>
+    <string name="glass_choose">選擇圖片</string>
+    <string name="glass_loading">儲存中…</string>
+    <string name="glass_saved">桌布已儲存</string>
+    <string name="glass_reset">恢復預設</string>
+    <string name="glass_hint">原圖僅儲存在本機，顯示時自動適應螢幕。</string>
+    <string name="glass_error">請檢查圖片格式與手機剩餘空間。</string>
+    <string name="glass_about">長按查看應用資訊</string>
+    <string name="glass_offline">尚未連線</string>
+    <string name="glass_online">已連線</string>
+</resources>

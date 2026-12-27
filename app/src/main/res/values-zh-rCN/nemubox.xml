@@ -1,0 +1,19 @@
+<resources>
+    <string name="nemu_favorites">常用节点</string>
+    <string name="nemu_star">收藏节点</string>
+    <string name="nemu_unstar">取消收藏</string>
+    <string name="nemu_empty">长按节点即可收藏。已停用分组的节点不会显示。</string>
+    <string name="nemu_added">已加入常用节点</string>
+    <string name="nemu_removed">已取消收藏</string>
+    <string name="nemu_manual">手动选择</string>
+    <string name="nemu_more">更多操作</string>
+    <string name="nemu_font_settings">字体样式</string>
+    <string name="nemu_font_desc">分别设置中文、英文字母和数字</string>
+    <string name="nemu_system">跟随系统</string>
+    <string name="nemu_han">中文</string>
+    <string name="nemu_letters">字母</string>
+    <string name="nemu_digits">数字</string>
+    <string name="nemu_sample">东京节点  ·  23 ms  ·  8.6 MB/s</string>
+    <string name="nemu_reset">重置</string>
+    <string name="nemu_apply">应用</string>
+</resources>

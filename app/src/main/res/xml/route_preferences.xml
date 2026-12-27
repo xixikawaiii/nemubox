@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <EditTextPreference app:icon="@drawable/solar_tag_linear" app:key="routeName" app:title="@string/route_name" app:useSimpleSummaryProvider="true" />
+    <moe.matsuri.nb4a.ui.EditConfigPreference app:icon="@drawable/solar_code_square_linear" app:key="serverConfig" app:title="@string/custom_config" app:useSimpleSummaryProvider="true" />
+    <PreferenceCategory app:title="@string/cag_route">
+        <io.nekohasekai.sagernet.widget.AppListPreference app:icon="@drawable/ic_navigation_apps" app:key="routePackages" app:title="@string/apps" />
+        <EditTextPreference app:icon="@drawable/solar_global_linear" app:key="routeDomain" app:title="@string/rr_domain" app:useSimpleSummaryProvider="true" />
+        <EditTextPreference app:icon="@drawable/solar_server_square_linear" app:key="routeIP" app:title="@string/rr_ip_cidr" app:useSimpleSummaryProvider="true" />
+        <EditTextPreference android:layout_width="match_parent" android:layout_height="match_parent" app:icon="@drawable/solar_socket_linear" app:key="routePort" app:title="@string/rr_port" app:useSimpleSummaryProvider="true" />
+        <EditTextPreference app:icon="@drawable/solar_map_point_wave_linear" app:key="routeSource" app:title="@string/rr_source_ip_cidr" app:useSimpleSummaryProvider="true" />
+        <EditTextPreference app:icon="@drawable/solar_login_3_linear" app:key="routeSourcePort" app:title="@string/rr_source_port" app:useSimpleSummaryProvider="true" />
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference app:entries="@array/route_protocol_entry" app:entryValues="@array/route_protocol_value" app:icon="@drawable/solar_transfer_horizontal_linear" app:key="routeNetwork" app:title="@string/rr_network" app:useSimpleSummaryProvider="true" />
+        <EditTextPreference app:icon="@drawable/solar_layers_linear" app:key="routeProtocol" app:title="@string/rr_protocol" app:useSimpleSummaryProvider="true" />
+        <io.nekohasekai.sagernet.widget.OutboundPreference app:icon="@drawable/solar_routing_linear" app:key="routeOutbound" app:title="@string/rr_outbound" app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

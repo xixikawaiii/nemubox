@@ -1,0 +1,19 @@
+<resources>
+    <string name="nemu_favorites">Favorite nodes</string>
+    <string name="nemu_star">Add to favorites</string>
+    <string name="nemu_unstar">Remove from favorites</string>
+    <string name="nemu_empty">Long-press a node to add it to favorites. Disabled groups are hidden.</string>
+    <string name="nemu_added">Added to favorites</string>
+    <string name="nemu_removed">Removed from favorites</string>
+    <string name="nemu_manual">Manual selection</string>
+    <string name="nemu_more">More actions</string>
+    <string name="nemu_font_settings">Font styles</string>
+    <string name="nemu_font_desc">Chinese, Latin letters and numbers</string>
+    <string name="nemu_system">System default</string>
+    <string name="nemu_han">Chinese</string>
+    <string name="nemu_letters">Letters</string>
+    <string name="nemu_digits">Digits</string>
+    <string name="nemu_sample">Tokyo  ·  23 ms  ·  8.6 MB/s</string>
+    <string name="nemu_reset">Reset</string>
+    <string name="nemu_apply">Apply</string>
+</resources>

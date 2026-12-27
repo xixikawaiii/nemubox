@@ -1,0 +1,9 @@
+<resources>
+    <string name="nb_app_icon">自訂應用程式圖示</string>
+    <string name="nb_app_icon_note">原圖儲存在本機。桌面捷徑依系統支援的大小顯示，應用程式列表保留安裝時的圖示。</string>
+    <string name="nb_pick_icon">從相簿選取圖片</string>
+    <string name="nb_pin_icon">新增至桌面</string>
+    <string name="nb_icon_error">無法套用這張圖片，請重新選取。</string>
+    <string name="nb_confirm_pin">請在桌面確認新增。</string>
+    <string name="nb_test_selected">測試選取的節點</string>
+</resources>

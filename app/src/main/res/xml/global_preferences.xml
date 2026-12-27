@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/section_software" android:layout="@layout/nb_section">
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:defaultValue="false"
+            app:icon="@drawable/solar_restart_circle_linear"
+            app:key="isAutoConnect"
+            app:summary="@string/auto_connect_summary"
+            app:title="@string/nb_item_is_auto_connect" />
+
+        <Preference
+            android:layout="@layout/layout_settings_entry"
+            app:fragment="io.nekohasekai.sagernet.ui.AppearanceSettingsFragment"
+            app:icon="@drawable/ic_baseline_color_lens_24"
+            app:key="screenUI"
+            app:summary="@string/nb_appearance_hint"
+            app:title="@string/nb_item_screen_u_i"
+            app:widgetLayout="@layout/preference_widget_chevron" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference android:layout="@layout/nb_setting_dropdown"
+            app:defaultValue="0"
+            app:entries="@array/night_mode"
+            app:entryValues="@array/int_array_4"
+            app:icon="@drawable/solar_sun_2_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="nightTheme"
+            app:title="@string/nb_item_night_theme"
+            app:useSimpleSummaryProvider="true" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference android:layout="@layout/nb_setting_dropdown"
+            app:defaultValue="vpn"
+            app:entries="@array/nb_service_modes"
+            app:entryValues="@array/service_mode_values"
+            app:icon="@drawable/ic_device_developer_mode"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="serviceMode"
+            app:title="@string/nb_item_service_mode"
+            app:useSimpleSummaryProvider="true" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference android:layout="@layout/nb_setting_dropdown"
+            app:defaultValue="0"
+            app:entries="@array/tun_implementation"
+            app:entryValues="@array/int_array_3"
+            app:icon="@drawable/solar_tuning_square_2_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="tunImplementation"
+            app:title="@string/nb_item_tun_implementation"
+            app:useSimpleSummaryProvider="true" />
+
+        <moe.matsuri.nb4a.ui.MTUPreference android:layout="@layout/layout_settings_entry"
+            app:defaultValue="9000"
+            app:entries="@array/mtu_select_entries"
+            app:entryValues="@array/mtu_select_values"
+            app:icon="@drawable/solar_ruler_angular_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="mtu"
+            app:title="@string/nb_item_mtu" />
+
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:icon="@drawable/solar_lock_keyhole_minimalistic_linear"
+            app:key="acquireWakeLock"
+            app:summary="@string/acquire_wake_lock_summary"
+            app:title="@string/nb_item_acquire_wake_lock" />
+
+        <moe.matsuri.nb4a.ui.LongClickListPreference android:layout="@layout/layout_settings_entry"
+            app:defaultValue="0"
+            app:entries="@array/ui_log_levels"
+            app:entryValues="@array/int_array_5"
+            app:icon="@drawable/ic_baseline_bug_report_24"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="logLevel"
+            app:title="@string/nb_item_log_level"
+            app:useSimpleSummaryProvider="true" />
+
+        <moe.matsuri.nb4a.ui.EditConfigPreference android:layout="@layout/layout_settings_entry"
+            app:icon="@drawable/solar_code_square_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="globalCustomConfig"
+            app:title="@string/nb_item_global_custom_config"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/section_routing" android:layout="@layout/nb_section">
+        <Preference android:layout="@layout/layout_settings_entry"
+            app:key="nav_apps" app:persistent="false" app:icon="@drawable/ic_navigation_apps"
+            app:title="@string/nb_item_nav_apps" app:widgetLayout="@layout/preference_widget_chevron" />
+
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:icon="@drawable/solar_routing_2_linear"
+            app:key="bypassLan"
+            app:title="@string/nb_item_bypass_lan" />
+
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:icon="@drawable/solar_cpu_linear"
+            app:key="bypassLanInCore"
+            app:title="@string/nb_item_bypass_lan_in_core" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference android:layout="@layout/nb_setting_dropdown"
+            app:defaultValue="1"
+            app:entries="@array/traffic_sniffing_values"
+            app:entryValues="@array/int_array_2"
+            app:icon="@drawable/ic_baseline_manage_search_24"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="trafficSniffing"
+            app:title="@string/nb_item_traffic_sniffing"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:icon="@drawable/baseline_wrap_text_24"
+            app:key="resolveDestination"
+            app:title="@string/nb_item_resolve_destination" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference android:layout="@layout/nb_setting_dropdown"
+            app:defaultValue="0"
+            app:entries="@array/ipv6_mode"
+            app:entryValues="@array/int_array_4"
+            app:icon="@drawable/solar_server_square_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="ipv6Mode"
+            app:title="@string/nb_item_ipv6_mode"
+            app:useSimpleSummaryProvider="true" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference android:layout="@layout/nb_setting_dropdown"
+            app:defaultValue="0"
+            app:entries="@array/rules_dat_provider"
+            app:entryValues="@array/int_array_5"
+            app:icon="@drawable/solar_cloud_storage_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="rulesProvider"
+            app:title="@string/nb_item_rules_provider"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/section_dns" android:layout="@layout/nb_section">
+        <EditTextPreference android:layout="@layout/layout_settings_entry"
+            app:defaultValue="https://dns.google/dns-query"
+            app:icon="@drawable/solar_global_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="remoteDns"
+            app:title="@string/nb_item_remote_dns"
+            app:useSimpleSummaryProvider="true" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference android:layout="@layout/nb_setting_dropdown"
+            app:defaultValue="auto"
+            app:entries="@array/ui_dns_options"
+            app:entryValues="@array/dns_network_select"
+            app:icon="@drawable/solar_tuning_square_2_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="domain_strategy_for_remote"
+            app:title="@string/nb_item_domain_strategy_for_remote"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference android:layout="@layout/layout_settings_entry"
+            app:defaultValue="https://223.5.5.5/dns-query"
+            app:icon="@drawable/solar_map_point_wave_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="directDns"
+            app:title="@string/nb_item_direct_dns"
+            app:useSimpleSummaryProvider="true" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference android:layout="@layout/nb_setting_dropdown"
+            app:defaultValue="auto"
+            app:entries="@array/ui_dns_options"
+            app:entryValues="@array/dns_network_select"
+            app:icon="@drawable/solar_tuning_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="domain_strategy_for_direct"
+            app:title="@string/nb_item_domain_strategy_for_direct"
+            app:useSimpleSummaryProvider="true" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference android:layout="@layout/nb_setting_dropdown"
+            app:defaultValue="auto"
+            app:entries="@array/ui_dns_options"
+            app:entryValues="@array/dns_network_select"
+            app:icon="@drawable/solar_server_square_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="domain_strategy_for_server"
+            app:title="@string/nb_item_domain_strategy_for_server"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:defaultValue="true"
+            app:icon="@drawable/solar_routing_3_linear"
+            app:key="enableDnsRouting"
+            app:title="@string/nb_item_enable_dns_routing" />
+
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:defaultValue="true"
+            app:icon="@drawable/solar_mask_happly_linear"
+            app:key="enableFakeDns"
+            app:title="@string/nb_item_enable_fake_dns" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/section_inbound" android:layout="@layout/nb_section">
+        <EditTextPreference android:layout="@layout/layout_settings_entry"
+            app:icon="@drawable/solar_hashtag_circle_linear"
+            app:widgetLayout="@layout/preference_widget_chevron"
+            app:key="mixedPort"
+            app:title="@string/nb_item_mixed_port"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:defaultValue="false"
+            app:icon="@drawable/solar_server_square_linear"
+            app:key="appendHttpProxy"
+            app:title="@string/nb_item_append_http_proxy" />
+
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:icon="@drawable/ic_baseline_nat_24"
+            app:key="allowAccess"
+            app:summary="@string/allow_access_sum"
+            app:title="@string/allow_access" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/section_misc" android:layout="@layout/nb_section">
+        <Preference android:layout="@layout/layout_settings_entry"
+            app:key="nav_route" app:persistent="false" app:icon="@drawable/ic_maps_directions"
+            app:title="@string/nb_item_nav_route" app:widgetLayout="@layout/preference_widget_chevron" />
+        <SwitchPreferenceCompat android:layout="@layout/layout_settings_entry"
+            app:icon="@drawable/solar_pie_chart_2_linear"
+            app:key="meteredNetwork"
+            app:summary="@string/metered_summary"
+            app:title="@string/metered" />
+
+
+
+
+
+
+
+
+
+
+        <Preference
+            android:layout="@layout/layout_settings_entry"
+            app:fragment="io.nekohasekai.sagernet.ui.settings.ObservatorySettingsFragment"
+            app:icon="@drawable/ic_baseline_cast_connected_24"
+            app:key="screenObservatory"
+            app:summary="@string/settings_observatory_summary"
+            app:title="@string/observatory_settings"
+            app:widgetLayout="@layout/preference_widget_chevron" />
+
+        <Preference
+            android:layout="@layout/layout_settings_entry"
+            app:fragment="io.nekohasekai.sagernet.ui.settings.AdvancedSettingsFragment"
+            app:icon="@drawable/ic_baseline_tune_24"
+            app:key="screenAdvanced"
+            app:summary="@string/nb_advanced_hint"
+            app:title="@string/advanced_settings"
+            app:widgetLayout="@layout/preference_widget_chevron" />
+
+        <Preference android:layout="@layout/layout_settings_entry"
+            app:key="nav_logcat" app:persistent="false" app:icon="@drawable/solar_notes_linear"
+            app:title="@string/menu_log" app:widgetLayout="@layout/preference_widget_chevron" />
+
+
+
+        <Preference android:layout="@layout/layout_settings_entry"
+            app:key="nav_dashboard" app:persistent="false" app:icon="@drawable/ic_dashboard"
+            app:title="@string/menu_dashboard" app:widgetLayout="@layout/preference_widget_chevron" />
+
+        <Preference android:layout="@layout/layout_settings_entry"
+            app:key="nav_tools" app:persistent="false" app:icon="@drawable/baseline_construction_24"
+            app:title="@string/menu_tools" app:widgetLayout="@layout/preference_widget_chevron" />
+    </PreferenceCategory>
+
+    <io.nekohasekai.sagernet.ui.VersionPreference app:key="glass_version"
+        app:persistent="false" android:layout="@layout/glass_version" />
+</PreferenceScreen>

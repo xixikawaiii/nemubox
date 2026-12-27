@@ -1,0 +1,9 @@
+<resources>
+    <string name="nb_app_icon">自定义应用图标</string>
+    <string name="nb_app_icon_note">原图保存在本机，用于应用内图标。桌面入口按系统支持的尺寸显示，应用抽屉保留安装时的图标。</string>
+    <string name="nb_pick_icon">从相册选择图片</string>
+    <string name="nb_pin_icon">添加到桌面</string>
+    <string name="nb_icon_error">无法应用这张图片，请重新选择。</string>
+    <string name="nb_confirm_pin">请在桌面确认添加。</string>
+    <string name="nb_test_selected">测速所选节点</string>
+</resources>

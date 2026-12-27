@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/cag_advanced_network">
+
+
+
+
+        <SwitchPreferenceCompat
+            app:icon="@drawable/baseline_construction_24"
+            app:key="enableClashAPI"
+            app:summary="@string/enable_clash_api_summary"
+            app:title="@string/enable_clash_api" />
+
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:icon="@drawable/solar_transfer_horizontal_linear"
+            app:key="networkChangeResetConnections"
+            app:title="@string/network_change_reset_connections" />
+
+        <SwitchPreferenceCompat
+            app:icon="@drawable/solar_sun_fog_linear"
+            app:key="wakeResetConnections"
+            app:title="@string/wake_reset_connections" />
+
+
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cag_advanced_security">
+
+        <SwitchPreferenceCompat
+            app:icon="@drawable/solar_shield_warning_linear"
+            app:key="globalAllowInsecure"
+            app:title="@string/global_allow_insecure" />
+
+        <SwitchPreferenceCompat
+            app:icon="@drawable/solar_lock_unlocked_linear"
+            app:key="allowInsecureOnRequest"
+            app:title="@string/allow_insecure_on_request_sum" />
+
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference
+            app:defaultValue="1.2"
+            app:entries="@array/app_tls_version"
+            app:entryValues="@array/app_tls_version"
+            app:icon="@drawable/baseline_wrap_text_24"
+            app:key="appTLSVersion"
+            app:title="@string/app_tls_version"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    </PreferenceScreen>

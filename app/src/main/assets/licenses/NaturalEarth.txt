@@ -1,0 +1,11 @@
+Made with Natural Earth · public domain
+https://www.naturalearthdata.com/about/terms-of-use/
+https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+
+The land rings, country labels and selected city coordinates and population estimates in
+assets/globe are derived from ne_50m_land, ne_110m_admin_0_countries and
+ne_10m_populated_places. To regenerate, use tools/prepare-globe.cjs with the GeoJSON files.
+Source SHA-256 digests:
+9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b  ne_10m_populated_places.geojson
+6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f  ne_110m_admin_0_countries.geojson
+e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b  ne_50m_land.geojson

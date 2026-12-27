@@ -1,0 +1,16 @@
+<resources>
+    <string name="folded_nodes">Collapsed, tap to show nodes</string>
+    <string name="fold_nodes">Tap to fold nodes</string>
+    <string name="planet_local">Origin · Select city</string>
+    <string name="planet_target">Node · All regions</string>
+    <string name="planet_hint">Drag to rotate · Pinch to zoom · Tap to reset</string>
+    <string name="planet_search">Search cities in China</string>
+    <string name="planet_city">Origin in China</string>
+    <string name="planet_unknown">Unknown region</string>
+    <string name="planet_empty">No regions found in node names</string>
+    <string name="planet_list">Node regions</string>
+    <string name="planet_offline">Not connected</string>
+    <string name="planet_switch">Switching…</string>
+    <string name="nb_probe_failed">Latency unknown</string>
+    <string name="nb_v6_probe_failed">IPv6 test failed</string>
+</resources>

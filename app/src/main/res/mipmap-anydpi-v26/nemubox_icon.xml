@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background>
+        <shape android:shape="rectangle">
+            <solid android:color="#82AE98" />
+        </shape>
+    </background>
+    <foreground>
+        <inset android:drawable="@drawable/nemubox_art" android:inset="15%" />
+    </foreground>
+</adaptive-icon>

@@ -1,0 +1,6 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/title" android:layout_width="match_parent"
+    android:layout_height="76dp" android:gravity="center" android:focusable="true"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:fontFamily="@font/face_poppins" android:textSize="15sp" android:letterSpacing="-0.025"
+    android:textColor="?android:attr/textColorSecondary" />

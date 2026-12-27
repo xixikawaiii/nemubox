@@ -1,0 +1,13 @@
+<resources>
+    <item name="nav_configuration" type="id" />
+    <item name="nav_group" type="id" />
+    <item name="nav_route" type="id" />
+    <item name="nav_apps" type="id" />
+    <item name="nav_logcat" type="id" />
+    <item name="nav_connections" type="id" />
+    <item name="nav_live_graphs" type="id" />
+    <item name="nav_dashboard" type="id" />
+    <item name="nav_tools" type="id" />
+    <item name="nav_globe" type="id" />
+    <item name="nav_wallpapers" type="id" />
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="nb_app_icon">Custom app icon</string>
+    <string name="nb_app_icon_note">The original image stays on this device. A shortcut uses the size supported by your launcher. The app drawer keeps the installed icon.</string>
+    <string name="nb_pick_icon">Choose an image</string>
+    <string name="nb_pin_icon">Add to home screen</string>
+    <string name="nb_icon_error">Unable to apply this image. Please try another one.</string>
+    <string name="nb_confirm_pin">Confirm the shortcut in your launcher.</string>
+    <string name="nb_test_selected">Test selected nodes</string>
+</resources>

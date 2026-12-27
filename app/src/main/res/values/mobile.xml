@@ -1,0 +1,55 @@
+<resources>
+    <string name="section_software">App settings</string>
+    <string name="section_routing">Routing settings</string>
+    <string name="section_dns">DNS settings</string>
+    <string name="section_inbound">Inbound settings</string>
+    <string name="section_misc">Miscellaneous</string>
+    <string name="nb_mode_vpn">VPN mode</string>
+    <string name="nb_mode_proxy">Proxy only</string>
+    <string name="nb_extras_hint">Strict routing, concurrent dialing and rule updates</string>
+    <string name="nb_appearance_hint">Theme, fonts, wallpapers and notifications</string>
+    <string name="nb_advanced_hint">Subscriptions, connections, security and maintenance</string>
+    <string name="nb_http_hint">Suggest the local proxy to compatible apps</string>
+    <string name="nb_http_legacy">Requires Android 10 or later</string>
+    <string name="nb_http_vpn">Requires VPN mode</string>
+    <string name="nb_http_auth">Turn off local proxy authentication first</string>
+    <string name="nb_http_inbound">Enable the mixed inbound first</string>
+    <string name="nb_lan_on">Allowed · Port %1$d</string>
+    <string name="nb_lan_off">This device only</string>
+    <string name="nb_apps_off">Off</string>
+    <string name="nb_apps_include">Selected apps only</string>
+    <string name="nb_apps_exclude">Bypass selected apps</string>
+    <string name="nb_http_append">Add HTTP proxy to VPN</string>
+    <string name="nb_item_is_auto_connect">@string/auto_connect</string>
+    <string name="nb_item_screen_u_i">@string/ui_settings</string>
+    <string name="nb_item_night_theme">@string/night_mode</string>
+    <string name="nb_item_service_mode">@string/service_mode</string>
+    <string name="nb_item_tun_implementation">@string/tun_implementation</string>
+    <string name="nb_item_mtu">@string/mtu</string>
+    <string name="nb_item_acquire_wake_lock">@string/acquire_wake_lock</string>
+    <string name="nb_item_log_level">@string/log_level</string>
+    <string name="nb_item_global_custom_config">@string/custom_config</string>
+    <string name="nb_item_nav_apps">@string/proxied_apps</string>
+    <string name="nb_item_bypass_lan">@string/route_opt_bypass_lan</string>
+    <string name="nb_item_bypass_lan_in_core">@string/bypass_lan_in_core</string>
+    <string name="nb_item_traffic_sniffing">@string/traffic_sniffing</string>
+    <string name="nb_item_resolve_destination">@string/resolve_destination</string>
+    <string name="nb_item_ipv6_mode">@string/ipv6</string>
+    <string name="nb_item_rules_provider">@string/route_rules_provider</string>
+    <string name="nb_item_remote_dns">@string/remote_dns</string>
+    <string name="nb_item_domain_strategy_for_remote">@string/domain_strategy_for_remote</string>
+    <string name="nb_item_direct_dns">@string/direct_dns</string>
+    <string name="nb_item_domain_strategy_for_direct">@string/domain_strategy_for_direct</string>
+    <string name="nb_item_domain_strategy_for_server">@string/domain_strategy_for_server</string>
+    <string name="nb_item_enable_dns_routing">@string/enable_dns_routing</string>
+    <string name="nb_item_enable_fake_dns">@string/enable_fakedns</string>
+    <string name="nb_item_mixed_port">@string/port_proxy</string>
+    <string name="nb_item_append_http_proxy">@string/nb_http_append</string>
+    <string name="nb_item_lan_sharing">Allow connections from LAN</string>
+    <string name="nb_item_nav_route">Routing rules</string>
+    <string name="nb_item_screen_core">Network options</string>
+    <string-array name="nb_service_modes">
+        <item>@string/nb_mode_vpn</item>
+        <item>@string/nb_mode_proxy</item>
+    </string-array>
+</resources>

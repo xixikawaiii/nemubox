@@ -1,0 +1,5 @@
+Earth at Night 2016, Black Marble, 3600 x 1800. NASA Earth Observatory.
+Suomi NPP VIIRS data. The original color JPEG is stored unchanged in night.jpg.
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg
+SHA-256 d87de751a264e4f8ff69c68de5dab9606daee87a6f15ae743c93200743bd7ec1

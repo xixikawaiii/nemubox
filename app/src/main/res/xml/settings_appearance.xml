@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/theme">
+        <moe.matsuri.nb4a.ui.ColorPickerPreference
+            android:title="@string/theme"
+            app:icon="@drawable/ic_baseline_color_lens_24"
+            app:key="appTheme" />
+
+        <Preference android:layout="@layout/layout_settings_entry"
+            app:key="nav_wallpapers" app:persistent="false" app:icon="@drawable/ic_image_photo"
+            app:title="@string/glass_wallpaper" app:widgetLayout="@layout/preference_widget_chevron"
+            app:summary="@string/glass_wallpaper_hint" />
+        <Preference
+            app:key="nemuFontSettings"
+            app:persistent="false"
+            app:title="@string/nemu_font_settings"
+            app:icon="@drawable/solar_text_square_linear" />
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference
+            app:defaultValue=""
+            app:entries="@array/language_entries"
+            app:entryValues="@array/language_values"
+            app:icon="@drawable/solar_global_linear"
+            app:key="appLanguage"
+            app:title="@string/language"
+            app:useSimpleSummaryProvider="true" />
+        <Preference
+            app:icon="@drawable/ic_baseline_tune_24"
+            app:key="uiScaleSettings"
+            app:persistent="false"
+            app:summary="@string/ui_scale_settings_summary"
+            app:title="@string/ui_scale_settings_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cag_profile_list">
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference
+            app:defaultValue="1"
+            app:entries="@array/card_view_mode_entries"
+            app:entryValues="@array/card_view_mode_values"
+            app:icon="@drawable/ic_baseline_tune_24"
+            app:key="profileViewMode"
+            app:title="@string/card_view_mode"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:icon="@drawable/solar_map_point_wave_linear"
+            app:key="alwaysShowAddress"
+            app:summary="@string/always_show_address_sum"
+            app:title="@string/always_show_address" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/ui_groups">
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:icon="@drawable/ic_file_cloud_queue"
+            app:key="show_subscription_info_card"
+            app:summary="@string/show_subscription_info_card_summary"
+            app:title="@string/show_subscription_info_card" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:icon="@drawable/ic_baseline_link_24"
+            app:key="showChainSummary"
+            app:summary="@string/show_chain_summary_sum"
+            app:title="@string/show_chain_summary" />
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:icon="@drawable/solar_widget_5_linear"
+            app:key="showAllGroupsTab"
+            app:title="@string/show_all_groups_tab"
+            app:summary="@string/show_all_groups_tab_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/ui_confirmations">
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:icon="@drawable/solar_trash_bin_trash_linear"
+            app:key="confirmProfileDelete"
+            app:title="@string/confirm_profile_delete" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cag_notification">
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:icon="@drawable/solar_speedometer_middle_linear"
+            app:key="showDirectSpeed"
+            app:summary="@string/show_direct_speed_sum"
+            app:title="@string/show_direct_speed" />
+        <moe.matsuri.nb4a.ui.SimpleMenuPreference
+            app:defaultValue="1000"
+            app:entries="@array/notification_entry"
+            app:entryValues="@array/notification_value"
+            app:icon="@drawable/solar_stopwatch_linear"
+            app:key="speedInterval"
+            app:title="@string/speed_interval"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:icon="@drawable/solar_database_linear"
+            app:key="profileTrafficStatistics"
+            app:summary="@string/profile_traffic_statistics_summary"
+            app:title="@string/profile_traffic_statistics" />
+        <SwitchPreferenceCompat
+            app:icon="@drawable/solar_tag_horizontal_linear"
+            app:key="showGroupInNotification"
+            app:title="@string/show_group_in_notification" />
+        <Preference
+            app:icon="@drawable/ic_baseline_info_24"
+            app:key="notificationPermission"
+            app:persistent="false"
+            app:title="@string/notification_permission" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cag_misc">
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:icon="@drawable/solar_smartphone_vibration_linear"
+            app:key="hapticFeedback"
+            app:title="@string/haptic_feedback"
+            app:summary="@string/haptic_feedback_summary" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

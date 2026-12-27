@@ -1,0 +1,16 @@
+<resources>
+    <string name="folded_nodes">已收起，点按展开节点</string>
+    <string name="fold_nodes">点按收起节点</string>
+    <string name="planet_local">起点 · 选择城市</string>
+    <string name="planet_target">节点 · 全部地区</string>
+    <string name="planet_hint">拖动旋转  ·  双指缩放  ·  轻点回正</string>
+    <string name="planet_search">搜索国内城市</string>
+    <string name="planet_city">选择中国境内的起点</string>
+    <string name="planet_unknown">地区未知</string>
+    <string name="planet_empty">节点名称里没有可识别的地区</string>
+    <string name="planet_list">节点地区</string>
+    <string name="planet_offline">尚未连接</string>
+    <string name="planet_switch">节点切换中…</string>
+    <string name="nb_probe_failed">延迟未测得</string>
+    <string name="nb_v6_probe_failed">IPv6 测试失败</string>
+</resources>

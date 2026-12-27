@@ -1,0 +1,42 @@
+package io.nekohasekai.sagernet.database
+
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
+import io.nekohasekai.sagernet.Key
+import io.nekohasekai.sagernet.SagerNet
+import io.nekohasekai.sagernet.fmt.KryoConverters
+import io.nekohasekai.sagernet.fmt.gson.GsonConverters
+import kotlinx.coroutines.asExecutor
+
+// Test builds use a clean installation whenever the schema changes.
+// Do not migrate or destructively recreate an existing user's profile database.
+@Database(
+    entities = [ProxyGroup::class, ProxyEntity::class, RuleEntity::class],
+    version = 12,
+)
+@TypeConverters(value = [KryoConverters::class, GsonConverters::class])
+abstract class SagerDatabase : RoomDatabase() {
+
+    companion object {
+        val instance by lazy {
+            val app = SagerNet.application
+            app.getDatabasePath(Key.DB_PROFILE).parentFile?.mkdirs()
+            Room.databaseBuilder(app, SagerDatabase::class.java, Key.DB_PROFILE)
+                .setJournalMode(JournalMode.AUTOMATIC)
+                .allowMainThreadQueries()
+                .enableMultiInstanceInvalidation()
+                .setQueryExecutor(kotlinx.coroutines.Dispatchers.IO.asExecutor())
+                .build()
+        }
+
+        val groupDao get() = instance.groupDao()
+        val proxyDao get() = instance.proxyDao()
+        val rulesDao get() = instance.rulesDao()
+    }
+
+    abstract fun groupDao(): ProxyGroup.Dao
+    abstract fun proxyDao(): ProxyEntity.Dao
+    abstract fun rulesDao(): RuleEntity.Dao
+}
