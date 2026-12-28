@@ -368,9 +368,12 @@ class GlassNavigationTest {
         assertFalse(NodePresentation.showStoredTestResult(true, false, false))
         assertTrue(NodePresentation.showStoredTestResult(false, true, true))
         val stats = sourceFile("src/main/java/io/nekohasekai/sagernet/widget/NodeStats.kt").readText()
-        assertTrue(stats.contains("if (!preserveMeasurement) status"))
-        assertTrue(stats.contains("keepConnectedMeasurement(previousState.connected, id, nextId)"))
+        val main = sourceFile(ui + "MainActivity.kt").readText()
+        assertFalse(main.contains("nodeStats.testConnection"))
+        assertFalse(stats.contains("silent = true"))
+        assertTrue(stats.contains("context.urlTest()"))
         val home = sourceFile(ui + "ConfigurationFragment.kt").readText()
+        assertTrue(home.contains("stats.bindActions(detailsSlot.findViewById(R.id.node_connection_status)"))
         assertTrue(home.contains("liveStatus.isNotBlank(), profileStatus.text.isNotEmpty()"))
     }
 

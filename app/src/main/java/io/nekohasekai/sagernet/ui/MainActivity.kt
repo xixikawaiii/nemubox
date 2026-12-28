@@ -606,7 +606,7 @@ class MainActivity : ThemedActivity(),
 
         showServicePhase(state, msg != null)
         binding.fab.changeState(state, previousState, animate)
-        nodeStats.changeState(state)
+        nodeStats.refreshDisplay()
         dock.stateChanged(state, animateControls)
         (currentMainFragment as? GlobeFragment)?.connectionChanged()
         if (msg != null) snackbar(getString(R.string.vpn_error, msg)).show()
@@ -699,13 +699,11 @@ class MainActivity : ThemedActivity(),
         DataStore.currentProfile = id
         runOnUiThread { (currentMainFragment as? GlobeFragment)?.connectionChanged() }
         refreshConfigurationProfileState()
-        nodeStats.showNode(id)
+        nodeStats.refreshDisplay()
         runOnDefaultDispatcher {
             ProfileManager.postUpdate(old, true)
             ProfileManager.postUpdate(id, true)
         }
-
-        nodeStats.testConnection(silent = true)
     }
 
     override fun onPreferenceDataStoreChanged(store: PreferenceDataStore, key: String) {
@@ -715,19 +713,7 @@ class MainActivity : ThemedActivity(),
                 Key.SERVICE_MODE -> onBinderDied()
                 Key.PROFILE_ID -> {
                     refreshConfigurationProfileState()
-                    nodeStats.showNode(DataStore.selectedProxy)
-                    runOnDefaultDispatcher {
-                    }
-                    nodeStats.resetAutoTestBackoff()
-                    if (DataStore.serviceState.connected) {
-                        val switchPending = DataStore.selectedProxy > 0L && DataStore.selectedProxy != DataStore.currentProfile
-                        if (switchPending) {
-                            nodeStats.resetForPendingSwitch()
-                        } else {
-
-                            nodeStats.testConnection(silent = true)
-                        }
-                    }
+                    nodeStats.refreshDisplay()
                 }
 
                 Key.PROXY_APPS, Key.BYPASS_MODE, Key.INDIVIDUAL -> {

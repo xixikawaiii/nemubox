@@ -89,7 +89,7 @@ jobs:
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           ./gradlew --no-daemon --max-workers=2 app:assembleOssRelease app:testOssReleaseUnitTest \
             --tests "*.ConfigBuilderLoadBalanceTest" --tests "*.FavoriteNodesTest" \
-            --tests "*.WireGuardFmtTest" --tests "*.ChainDisplayHelperTest" --tests "*.HysteriaFmtTest.ordinaryHysteriaRoundtrip" --tests "*.HysteriaFmtTest.retiredPinIsRejectedRatherThanSilentlyDropped" --tests "*.VlessRealityCompatTest.roundtripRetainsOrdinaryRealityProfile" --tests "*.GlassNavigationTest" --tests "*.AboutScrollContractTest" --tests "*.BackupCompatibilityTest" --tests "*.NekoParityContractTest" --tests "*.TestSettingsContractTest" --tests "*.ThemeNightModePolicyTest" --tests "*.GroupFrontProxyPersistenceTest" --tests "*.AnyTLSFmtTest" --tests "*.LegacyProfileMigrationTest" --tests "*.TabLensTest"
+            --tests "*.WireGuardFmtTest" --tests "*.ChainDisplayHelperTest" --tests "*.HysteriaFmtTest.ordinaryHysteriaRoundtrip" --tests "*.HysteriaFmtTest.retiredPinIsRejectedRatherThanSilentlyDropped" --tests "*.VlessRealityCompatTest.roundtripRetainsOrdinaryRealityProfile" --tests "*.GlassNavigationTest" --tests "*.AboutScrollContractTest" --tests "*.BackupCompatibilityTest" --tests "*.NekoParityContractTest" --tests "*.TestSettingsContractTest" --tests "*.ThemeNightModePolicyTest" --tests "*.GroupFrontProxyPersistenceTest" --tests "*.AnyTLSFmtTest" --tests "*.LegacyProfileMigrationTest" --tests "*.TabLensTest" --tests "*.LiveLatencyOrderTest" --tests "*.ManualLatencyTest"
           test -s app/build/outputs/mapping/ossRelease/mapping.txt
           test -f app/build/outputs/mapping/ossRelease/usage.txt
           apk=$(find app/build/outputs/apk -name '*arm64-v8a*.apk' | head -1)
@@ -97,7 +97,7 @@ jobs:
           id=io.github.xixikawaiii.nemubox
           if [ "$NEMUBOX_TEST" = 1 ]; then id="$id.test"; fi
           "$ANDROID_HOME/build-tools/35.0.1/aapt" dump badging "$apk" > "$RUNNER_TEMP/package.txt"
-          grep -F "package: name='$id' versionCode='3265' versionName='1.2.0'" "$RUNNER_TEMP/package.txt"
+          grep -F "package: name='$id' versionCode='3270' versionName='1.2.1'" "$RUNNER_TEMP/package.txt"
           grep -F "application-label:'nemubox'" "$RUNNER_TEMP/package.txt"
           "$ANDROID_HOME/build-tools/35.0.1/aapt2" dump resources "$apk" > "$RUNNER_TEMP/resources.txt"
           grep -F "nemu_favorites" "$RUNNER_TEMP/resources.txt"

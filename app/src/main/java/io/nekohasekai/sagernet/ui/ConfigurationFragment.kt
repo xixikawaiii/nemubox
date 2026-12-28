@@ -5699,7 +5699,7 @@ class ConfigurationFragment @JvmOverloads constructor(
                 }
                 if (detailsSlot.childCount == 0) {
                     LayoutInflater.from(view.context).inflate(R.layout.layout_node_details, detailsSlot, true)
-                    stats.bindActions(detailsSlot.getChildAt(0))
+                    stats.bindActions(detailsSlot.findViewById(R.id.node_connection_status)) { entity.id }
                 }
                 val compact = currentRenderSnapshot().groupLayoutMode == 1 ||
                     view.resources.configuration.fontScale > 1.25f
