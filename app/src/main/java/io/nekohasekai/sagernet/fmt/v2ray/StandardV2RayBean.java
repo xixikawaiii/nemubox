@@ -229,10 +229,9 @@ public abstract class StandardV2RayBean extends AbstractBean {
                 break;
             }
             case "httpupgrade": {
-                if (version >= 5) {
-                    host = input.readString();
-                    path = input.readString();
-                }
+                // NekoBox 1.4.2 (format 4) also writes host and path here.
+                host = input.readString();
+                path = input.readString();
                 break;
             }
         }
@@ -245,7 +244,9 @@ public abstract class StandardV2RayBean extends AbstractBean {
             certificates = input.readString();
             allowInsecure = input.readBoolean();
             utlsFingerprint = input.readString();
-            if (version >= 12) {
+            // NekoBox formats 0-4 wrote both REALITY fields inside the TLS block.
+            // Earlier nemubox formats 5-11 omitted them; format 12+ writes them again.
+            if (version <= 4 || version >= 12) {
                 realityPubKey = input.readString();
                 realityShortId = input.readString();
             } else {
