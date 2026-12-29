@@ -38,7 +38,7 @@ jobs:
           test "$(git hash-object app/src/main/java/moe/matsuri/nb4a/net/LocalResolverImpl.kt)" = 9b125aeeaba8ba416d8ebd7c0e9f017fbef7d532
           grep -Fx 'SINGBOX_VERSION=1.12.19-neko-1' nb4a.properties
           grep -F 'github.com/sagernet/quic-go v0.52.0-sing-box-mod.3' libcore/go.mod
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         id: native
         with:
           path: app/libs/libcore.aar
@@ -60,7 +60,7 @@ jobs:
           go version -m "$RUNNER_TEMP/core.so" | tee "$RUNNER_TEMP/gobuild"
           grep -F 'go1.25.6' "$RUNNER_TEMP/gobuild"
           readelf -h "$RUNNER_TEMP/core.so" | grep AArch64
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: steps.native.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
         with:
           path: app/libs/libcore.aar
